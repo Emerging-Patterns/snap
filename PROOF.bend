@@ -30,8 +30,6 @@ import ./proofs/JoinSplitCons.bend as PJoinSplitCons
 import ./proofs/LineSplitsBackAtNewlines.bend as PLineSplitsBackAtNewlines
 import ./proofs/NotTrue.bend as PNotTrue
 import ./proofs/OkMeansStatusZero.bend as POkMeansStatusZero
-import ./proofs/OrderGoGt.bend as POrderGoGt
-import ./proofs/OrderGoLt.bend as POrderGoLt
 import ./proofs/ParAnswersPairStatusWithBody.bend as PParAnswersPairStatusWithBody
 import ./proofs/ParWireKeepsEveryJob.bend as PParWireKeepsEveryJob
 import ./proofs/PushCons.bend as PPushCons

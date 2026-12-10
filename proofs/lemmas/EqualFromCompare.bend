@@ -6,8 +6,6 @@ import ../../laws/EqHeadCmp.bend as L3
 import ../../laws/EqOfCmp.bend as L4
 import ../../laws/EqTail.bend as L5
 import ../../laws/EqTailCmp.bend as L6
-import ../../laws/OrderGoGt.bend as L7
-import ../../laws/OrderGoLt.bend as L8
 import ../../laws/U32Eq.bend as L9
 import ../../laws/defs/CompareAnsweredEqual.bend as D1
 import ./EqualParts.bend as M1
@@ -21,29 +19,6 @@ def L1.eq_fin_rec(_h1, _h2, r):
         case (t1, t2):
           {==}
 
-# the walk passes an order it has found to the end, whatever is left
-def L8.order_go_lt(a, b):
-  match a b:
-    case SNil{} SNil{}:
-      {==}
-    case SNil{} SCon{h, t}:
-      {==}
-    case SCon{Chr{x}, t} SNil{}:
-      {==}
-    case SCon{Chr{x}, t1} SCon{Chr{y}, t2}:
-      {==}
-
-def L7.order_go_gt(a, b):
-  match a b:
-    case SNil{} SNil{}:
-      {==}
-    case SNil{} SCon{h, t}:
-      {==}
-    case SCon{Chr{x}, t} SNil{}:
-      {==}
-    case SCon{Chr{x}, t1} SCon{Chr{y}, t2}:
-      {==}
-
 # two first chars, whose comparison is given as a parameter so each arm can
 # be read: equal heads leave both sides on the tails, where the tails' law
 # `ih` answers, and unequal heads leave both sides False
@@ -55,12 +30,10 @@ def eq_of_cmp.step(
   c: Cmp,
   ih: {D1.eq.of(String.cmp(t1, t2)) == String.eq(t1, t2) : Bool}
 ) -> {D1.eq.of(String.cmp.fin(t1, t2, ((Chr{x}, Chr{y}), c)))
-  == Cmp.is_eq(String.order.go(t1, t2, c)) : Bool}:
+  == String.eq.go(t1, t2, Cmp.is_eq(c)) : Bool}:
   match c:
     case LT{}:
-      Equal.sym(Bool, Cmp.is_eq(String.order.go(t1, t2, LT{})), False{},
-        Equal.cong(Cmp, Bool, k => Cmp.is_eq(k), String.order.go(t1, t2, LT{}),
-          LT{}, L8.order_go_lt(t1, t2)))
+      {==}
     case EQ{}:
       Equal.trans(Bool,
         D1.eq.of(String.cmp.rec(Chr{x}, Chr{y}, String.cmp(t1, t2))),
@@ -69,12 +42,10 @@ def eq_of_cmp.step(
         L1.eq_fin_rec(Chr{x}, Chr{y}, String.cmp(t1, t2)),
         ih)
     case GT{}:
-      Equal.sym(Bool, Cmp.is_eq(String.order.go(t1, t2, GT{})), False{},
-        Equal.cong(Cmp, Bool, k => Cmp.is_eq(k), String.order.go(t1, t2, GT{}),
-          GT{}, L7.order_go_gt(t1, t2)))
+      {==}
 
-# by induction on both strings: String.cmp and String.order.go walk the same
-# chars and stop at the same first difference
+# by induction on both strings: String.cmp and String.eq walk the same chars
+# and stop at the same first difference
 def L4.eq_of_cmp(a, b):
   match a b:
     case SNil{} SNil{}:
