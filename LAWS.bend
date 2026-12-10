@@ -61,8 +61,6 @@ import ./laws/JoinSplitCons.bend as JoinSplitCons
 import ./laws/LineSplitsBackAtNewlines.bend as LineSplitsBackAtNewlines
 import ./laws/NotTrue.bend as NotTrue
 import ./laws/OkMeansStatusZero.bend as OkMeansStatusZero
-import ./laws/OrderGoGt.bend as OrderGoGt
-import ./laws/OrderGoLt.bend as OrderGoLt
 import ./laws/ParAnswersPairStatusWithBody.bend as ParAnswersPairStatusWithBody
 import ./laws/ParWireKeepsEveryJob.bend as ParWireKeepsEveryJob
 import ./laws/PushCons.bend as PushCons
