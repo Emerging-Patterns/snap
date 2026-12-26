@@ -23,15 +23,19 @@ and JS effects that start programs, is said on the code that assumes it, in
 With [Bend](https://github.com/bendlang/bend) alone there is nothing to
 install: import snap by its hub name and version, and `bend` fetches it from
 [the hub](https://hub.bend-lang.com) into `~/.bend/lib` on the first run; no
-install step. snap is built and checked on Bend 2.0.41.
+install step. snap is built and checked on
+the Bend [flake.nix](flake.nix) pins.
 
+<!-- x-release-please-start-version -->
 ```
-import snap@1.3.0.0/main.bend as Snap
+import snap@1.6.0.0/main.bend as Snap
 ```
+<!-- x-release-please-end -->
 
-`snap@1.3.0.0` is snap v1.3.0 and resolves to
-`0xead4c7939c9eaca8d47da53b4496b731`; to pin by content, import
-`0xead4c7939c9eaca8d47da53b4496b731/main.bend` instead.
+<!-- x-release-please-start-version -->
+To pin it by content instead, import `0x<hash>/main.bend`, with the hash
+<https://hub.bend-lang.com/name/snap@1.6.0.0> answers with.
+<!-- x-release-please-end -->
 
 Or with [ez](https://github.com/Emerging-Patterns/ez), which records the
 package in `ez.toml` (`ez init` makes one):
@@ -45,8 +49,9 @@ ez add Emerging-Patterns/snap
 `run` answers with the exit status on its own first line, then stdout and
 stderr together. `Snap.code` reads the status; `Snap.text` reads the body.
 
+<!-- x-release-please-start-version -->
 ```
-import snap@1.3.0.0/main.bend as Snap
+import snap@1.6.0.0/main.bend as Snap
 
 def main() -> IO(Unit):
   do IO<Unit>:
@@ -54,6 +59,7 @@ def main() -> IO(Unit):
     IO.print(Snap.code(out))
     IO.print(Snap.text(out))
 ```
+<!-- x-release-please-end -->
 
 ```
 git clone https://github.com/Emerging-Patterns/snap
