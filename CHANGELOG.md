@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/Emerging-Patterns/snap/compare/v1.6.0...v1.7.0) (2026-12-28)
+
+
+### Bug Fixes
+
+* a program can hold two versions of snap ([#59](https://github.com/Emerging-Patterns/snap/issues/59)) ([0711fd5](https://github.com/Emerging-Patterns/snap/commit/0711fd515c28b76f41fd51fb90954dccaa1dd76a))
+
 ## [1.6.0](https://github.com/Emerging-Patterns/snap/compare/v1.5.0...v1.6.0) (2026-11-16)
 
 

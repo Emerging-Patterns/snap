@@ -30,7 +30,7 @@
             inherit bend;
             src = self;
             pname = "demo";
-            version = "1.6.0"; # x-release-please-version
+            version = "1.7.0"; # x-release-please-version
             entry = "examples/demo/main.bend";
           };
         in {
