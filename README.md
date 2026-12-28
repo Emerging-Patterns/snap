@@ -28,13 +28,13 @@ the Bend [flake.nix](flake.nix) pins.
 
 <!-- x-release-please-start-version -->
 ```
-import snap@1.6.0.0/main.bend as Snap
+import snap@1.7.0.0/main.bend as Snap
 ```
 <!-- x-release-please-end -->
 
 <!-- x-release-please-start-version -->
 To pin it by content instead, import `0x<hash>/main.bend`, with the hash
-<https://hub.bend-lang.com/name/snap@1.6.0.0> answers with.
+<https://hub.bend-lang.com/name/snap@1.7.0.0> answers with.
 <!-- x-release-please-end -->
 
 Or with [ez](https://github.com/Emerging-Patterns/ez), which records the
@@ -51,7 +51,7 @@ stderr together. `Snap.code` reads the status; `Snap.text` reads the body.
 
 <!-- x-release-please-start-version -->
 ```
-import snap@1.6.0.0/main.bend as Snap
+import snap@1.7.0.0/main.bend as Snap
 
 def main() -> IO(Unit):
   do IO<Unit>:
