@@ -9,6 +9,13 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+// A program that holds two versions of this package has both copies of this
+// file in its one C file. The effect's name holds the package's hash, so
+// names made from it are this copy's own.
+#define SNAPRUN_EXEC_OWN(eff, part) eff##_##part
+#define snaprun_exec_run SNAPRUN_EXEC_OWN(CID(snaprun.exec), run)
+#define snaprun_exec_use SNAPRUN_EXEC_OWN(CID(snaprun.exec), use)
+
 Term snaprun_exec_run(Env e, Term* f, IoWork* w) {
   uint64_t n = 0;
   char* cmd = io_cstr(e, f[0], &n);
@@ -84,3 +91,7 @@ Term snaprun_exec_run(Env e, Term* f, IoWork* w) {
 static void __attribute__((constructor)) snaprun_exec_use(void) {
   io_eff(CID(snaprun.exec), snaprun_exec_run);
 }
+
+#undef snaprun_exec_use
+#undef snaprun_exec_run
+#undef SNAPRUN_EXEC_OWN

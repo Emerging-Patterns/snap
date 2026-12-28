@@ -7,6 +7,9 @@
 // both go to one temporary file, as exec.c points both at one pipe, so what
 // the program wrote arrives in the order it wrote it, and with no cap on its
 // size (spawnSync's own pipes stop at maxBuffer).
+// The braces keep the function names to this file, so in a program that holds
+// two versions of this package neither copy's takes the place of the other's.
+{
 function snaprun_exec(cmd) {
   const cp = require("child_process");
   const fs = require("fs");
@@ -38,3 +41,4 @@ function snaprun_exec(cmd) {
 }
 
 io_eff(CID(snaprun.exec), snaprun_exec);
+}

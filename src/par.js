@@ -6,6 +6,9 @@
 // synchronously, and node has no way to wait on several spawned children from
 // inside a synchronous call. The answer is every status, in the order the
 // jobs were given.
+// The braces keep the function names to this file, so in a program that holds
+// two versions of this package neither copy's takes the place of the other's.
+{
 function snaprun_par(cmd) {
   const cp = require("child_process");
   const fs = require("fs");
@@ -68,3 +71,4 @@ function snaprun_par(cmd) {
 }
 
 io_eff(CID(snaprun.par), snaprun_par);
+}
