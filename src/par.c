@@ -53,6 +53,16 @@
 #include <time.h>
 #include <unistd.h>
 
+// A program that holds two versions of this package has both copies of this
+// file in its one C file. The effect's name holds the package's hash, so
+// names made from it are this copy's own.
+#define SNAPRUN_PAR_OWN(eff, part) eff##_##part
+#define snaprun_par_spare SNAPRUN_PAR_OWN(CID(snaprun.par), spare)
+#define snaprun_par_width SNAPRUN_PAR_OWN(CID(snaprun.par), width)
+#define snaprun_par_slot SNAPRUN_PAR_OWN(CID(snaprun.par), slot)
+#define snaprun_par_run SNAPRUN_PAR_OWN(CID(snaprun.par), run)
+#define snaprun_par_use SNAPRUN_PAR_OWN(CID(snaprun.par), use)
+
 // the gigabytes a new job could have, by the kernel's own reckoning, or 0 when
 // this system does not say
 static double snaprun_par_spare(void) {
@@ -271,3 +281,10 @@ Term snaprun_par_run(Env e, Term* f, IoWork* w) {
 static void __attribute__((constructor)) snaprun_par_use(void) {
   io_eff(CID(snaprun.par), snaprun_par_run);
 }
+
+#undef snaprun_par_use
+#undef snaprun_par_run
+#undef snaprun_par_slot
+#undef snaprun_par_width
+#undef snaprun_par_spare
+#undef SNAPRUN_PAR_OWN
