@@ -1,3 +1,5 @@
+![snap](https://raw.githubusercontent.com/Emerging-Patterns/.github/main/assets/banners/snap.png)
+
 # snap
 
 Program runner for [Bend 2](https://github.com/bendlang/bend). Run commands with an argv list (no shell), capture exit status and output, or run jobs concurrently.
